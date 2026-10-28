@@ -1,0 +1,8 @@
+# Potluri Guna Sankar
+
+> Portfolio of Potluri Guna Sankar, a Computer Science Engineering student at VIT Vellore (class of 2029) from Visakhapatnam, India.
+
+- [Home](https://potlurigunasankar.vercel.app/): Overview
+- [About](https://potlurigunasankar.vercel.app/about): Education, skills and interests
+- [Projects](https://potlurigunasankar.vercel.app/projects): BrThDiag, an AI-based thermal image analysis system for breast cancer diagnosis (team project)
+- [Contact](https://potlurigunasankar.vercel.app/contact): Email, LinkedIn and GitHub

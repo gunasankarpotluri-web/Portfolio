@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://potlurigunasankar.vercel.app/sitemap.xml

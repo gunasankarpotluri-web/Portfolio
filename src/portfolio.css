@@ -525,6 +525,116 @@ button:focus-visible {
     opacity: .7;
 }
 
+/* ---- Final touches ---- */
+.skip {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 500;
+    padding: .6rem 1rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    transition: top .2s;
+}
+
+.skip:focus {
+    top: 1rem;
+}
+
+.skeleton {
+    border-radius: 12px;
+    background: linear-gradient(90deg, var(--card) 25%, var(--line) 50%, var(--card) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+    }
+}
+
+.sk-title {
+    height: 3.5rem;
+    width: min(100%, 28rem);
+    margin-bottom: 1.5rem;
+}
+
+.sk-line {
+    height: 1rem;
+    width: min(100%, 38rem);
+    margin-bottom: .8rem;
+}
+
+.sk-line.short {
+    width: min(70%, 26rem);
+}
+
+.globe.skeleton {
+    border-radius: 50%;
+}
+
+.btn-outline {
+    border-color: var(--line);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+}
+
+.empty {
+    margin-top: 1.25rem;
+    padding: 2rem;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.empty h2 {
+    margin: 0 0 .5rem;
+    font-size: 1.15rem;
+    color: var(--text);
+}
+
+.empty p {
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+}
+
+.nf-code {
+    margin: 0 0 .75rem;
+    font-family: var(--logo-font);
+    font-size: clamp(5rem, 22vw, 10rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.04em;
+    background: linear-gradient(180deg, #fff 25%, rgba(255, 255, 255, .12));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Phone menu button and numbering stay hidden on larger screens */
+.menu-btn {
+    display: none;
+    align-items: center;
+    justify-self: end;
+    font: inherit;
+    cursor: pointer;
+}
+
+.nav-num {
+    display: none;
+}
+
 @media (max-width: 640px) {
     .header {
         padding: .75rem 1rem;
@@ -534,11 +644,113 @@ button:focus-visible {
         font-size: .9rem;
     }
 
-    .header nav {
-        gap: .8rem;
-    }
-
     .clock {
         left: 1rem;
     }
+
+    .menu-btn {
+        display: flex;
+    }
+
+    .header nav {
+        position: fixed;
+        top: 4.1rem;
+        left: 1rem;
+        right: 1rem;
+        flex-direction: column;
+        gap: 0;
+        padding: .5rem;
+        border-radius: 18px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        pointer-events: none;
+        transition: opacity .2s, transform .2s, visibility .2s;
+    }
+
+    .header nav.open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+    }
+
+    .header nav a {
+        display: flex;
+        align-items: baseline;
+        gap: .9rem;
+        padding: 1rem 1.1rem;
+        font-size: 1.15rem;
+        border-radius: 12px;
+    }
+
+    .nav-num {
+        display: inline;
+        color: var(--accent);
+        font-size: .75rem;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+/* Skills grid */
+.skills-label {
+    margin: 1.75rem 0 .75rem;
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: .9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    padding: 1.1rem .5rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    font-size: .9rem;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.skill:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 0 28px var(--glow);
+}
+
+.skill-icon {
+    display: grid;
+    place-items: center;
+    height: 2rem;
+    color: var(--accent);
+    font-family: var(--logo-font);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.skill small {
+    color: var(--muted);
+    font-size: .7rem;
+}
+
+/* Page transition panel */
+.wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--bg);
+    border-bottom: 2px solid var(--accent);
+    transform: translateY(-100%);
+    pointer-events: none;
 }

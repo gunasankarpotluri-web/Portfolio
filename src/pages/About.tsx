@@ -1,4 +1,39 @@
-import Globe from "../components/Globe";
+import { lazy, Suspense, type ReactNode } from "react";
+import { FaJava, FaPython, FaHtml5, FaCss3Alt, FaJs } from "react-icons/fa";
+
+const Globe = lazy(() => import("../components/Globe"));
+
+type Skill = { name: string; icon: ReactNode; note?: string };
+
+// C and C++ have no icon in this icon pack, so their tiles show the letters themselves.
+const languages: Skill[] = [
+  { name: "Java", icon: <FaJava /> },
+  { name: "Python", icon: <FaPython /> },
+  { name: "C", icon: "C" },
+  { name: "C++", icon: "C++" },
+];
+const web: Skill[] = [
+  { name: "HTML", icon: <FaHtml5 /> },
+  { name: "CSS", icon: <FaCss3Alt /> },
+  { name: "JavaScript", icon: <FaJs />, note: "Learning" },
+];
+
+function SkillGroup({ label, items }: { label: string; items: Skill[] }) {
+  return (
+    <>
+      <h3 className="skills-label">{label}</h3>
+      <ul className="skills">
+        {items.map((s) => (
+          <li className="skill" key={s.name}>
+            <span className="skill-icon" aria-hidden="true">{s.icon}</span>
+            <span>{s.name}</span>
+            {s.note && <small>{s.note}</small>}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
 export default function About() {
   return (
@@ -46,15 +81,15 @@ export default function About() {
       </div>
 
       <h2>Skills</h2>
-      <div className="grid">
-        <div className="card"><h3>Languages</h3><p>Java, Python, C, C++</p></div>
-        <div className="card"><h3>Web</h3><p>HTML, CSS, JavaScript (learning)</p></div>
-      </div>
+      <SkillGroup label="Languages" items={languages} />
+      <SkillGroup label="Web" items={web} />
 
       <div className="center">
         <h2>Where I'm from</h2>
-        <Globe />
-        <p className="muted">Visakhapatnam, India</p>
+        <Suspense fallback={<div className="globe skeleton" />}>
+          <Globe />
+        </Suspense>
+        <p className="muted">Visakhapatnam, India. Click the pin to open it in Google Maps.</p>
       </div>
     </div>
   );

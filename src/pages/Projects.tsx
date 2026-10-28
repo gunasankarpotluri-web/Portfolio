@@ -15,7 +15,14 @@ export default function Projects() {
           View on GitHub
         </a>
       </div>
-      <p className="muted">More work will be added here soon.</p>
+
+      <div className="empty">
+        <h2>More projects are in progress</h2>
+        <p>New work will appear here as it ships. In the meantime, you can follow along on GitHub.</p>
+        <a className="btn btn-outline" href="https://github.com/gunasankarpotluri-web" target="_blank" rel="noopener noreferrer">
+          Visit my GitHub
+        </a>
+      </div>
     </div>
   );
 }
