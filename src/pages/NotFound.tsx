@@ -33,10 +33,10 @@ export default function NotFound() {
                 <div className="flex h-full min-h-[100svh] items-start px-6 pt-28 sm:px-10 md:items-center md:pt-0 lg:px-20">
                     <div className="max-w-[36rem]">
                         <p className="nf-code" aria-hidden="true">404</p>
-                        <h1 className="text-[2rem] font-light leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl">
+                        <h1 className="hero-title text-[2rem] font-light leading-[1.1] tracking-[-0.03em] sm:text-5xl">
                             This page slipped past the event horizon
                         </h1>
-                        <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-white/70">
+                        <p className="hero-copy mt-5 max-w-md text-[0.95rem] leading-relaxed">
                             The link may be broken, or the page may have moved. Head back to a safer orbit and keep exploring.
                         </p>
                         <div className="mt-8 flex flex-wrap items-center gap-3">

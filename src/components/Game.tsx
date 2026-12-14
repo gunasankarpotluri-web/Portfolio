@@ -18,6 +18,7 @@ export default function Game({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const c = canvas.current!;
     const ctx = c.getContext("2d")!;
+    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#FF8A24";
     let lane = 1, frames = 0, dist = 0, speed = 4, nextCone = 0, raf = 0;
     let alive = true;
     const cones: { lane: number; y: number }[] = [];
@@ -55,9 +56,9 @@ export default function Game({ onClose }: { onClose: () => void }) {
       cones.forEach((k) => (k.y += speed));
 
       // Road
-      ctx.fillStyle = "#0b0f14";
+      ctx.fillStyle = "#0A0907";
       ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = "rgba(255,255,255,.22)";
+      ctx.strokeStyle = "rgba(244,238,226,.22)";
       ctx.lineWidth = 2;
       ctx.setLineDash([20, 20]);
       ctx.lineDashOffset = -(dist % 40);
@@ -70,7 +71,7 @@ export default function Game({ onClose }: { onClose: () => void }) {
       ctx.setLineDash([]);
 
       // Cones
-      ctx.fillStyle = "#f97316";
+      ctx.fillStyle = "#C8452D";
       cones.forEach((k) => {
         const x = laneX(k.lane);
         ctx.beginPath();
@@ -87,13 +88,13 @@ export default function Game({ onClose }: { onClose: () => void }) {
         ctx.fillRect(cx - 25, y, 8, 18);
         ctx.fillRect(cx + 17, y, 8, 18);
       });
-      ctx.fillStyle = "#1e3a8a";
+      ctx.fillStyle = accent;
       ctx.fillRect(cx - 17, top, 34, 70);
       ctx.fillRect(cx - 24, top + 62, 48, 8);
-      ctx.fillStyle = "#dc2626";
+      ctx.fillStyle = "#F4EEE2";
       ctx.fillRect(cx - 8, top, 16, 20);
 
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = "#F4EEE2";
       ctx.font = "600 18px DM Sans, sans-serif";
       ctx.fillText(`Score ${Math.floor(frames / 10)}`, 14, 28);
 

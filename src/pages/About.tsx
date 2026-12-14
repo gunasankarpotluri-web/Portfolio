@@ -1,44 +1,43 @@
 import { lazy, Suspense, type ReactNode } from "react";
 import { FaJava, FaPython, FaHtml5, FaCss3Alt, FaJs } from "react-icons/fa";
+import { SiRust, SiMysql } from "react-icons/si";
 
 const Globe = lazy(() => import("../components/Globe"));
 
-type Skill = { name: string; icon: ReactNode; note?: string };
+type Skill = { name: string; icon?: ReactNode };
 
-// C and C++ have no icon in this icon pack, so their tiles show the letters themselves.
 const languages: Skill[] = [
   { name: "Java", icon: <FaJava /> },
   { name: "Python", icon: <FaPython /> },
-  { name: "C", icon: "C" },
-  { name: "C++", icon: "C++" },
+  { name: "C" },
+  { name: "C++" },
+  { name: "Rust", icon: <SiRust /> },
+  { name: "MySQL", icon: <SiMysql /> },
 ];
 const web: Skill[] = [
   { name: "HTML", icon: <FaHtml5 /> },
   { name: "CSS", icon: <FaCss3Alt /> },
-  { name: "JavaScript", icon: <FaJs />, note: "Learning" },
+  { name: "JavaScript", icon: <FaJs /> },
 ];
 
-function SkillGroup({ label, items }: { label: string; items: Skill[] }) {
+function Chips({ items }: { items: Skill[] }) {
   return (
-    <>
-      <h3 className="skills-label">{label}</h3>
-      <ul className="skills">
-        {items.map((s) => (
-          <li className="skill" key={s.name}>
-            <span className="skill-icon" aria-hidden="true">{s.icon}</span>
-            <span>{s.name}</span>
-            {s.note && <small>{s.note}</small>}
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul className="chips">
+      {items.map((s) => (
+        <li className="chip" key={s.name}>
+          {s.icon}
+          {s.name}
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export default function About() {
   return (
     <div className="page">
-      <h1>Curious by nature. Dependable by habit.</h1>
+      <p className="eyebrow"><span>01</span> About</p>
+      <h1>Curious by nature. <em>Dependable</em> by habit.</h1>
       <div className="prose">
         <p>
           I'm Potluri Guna Sankar, a second-year Computer Science Engineering student at the Vellore
@@ -46,8 +45,8 @@ export default function About() {
           Narayana Educational Institutions before joining VIT.
         </p>
         <p>
-          I work comfortably in Java, Python, C and C++, build interfaces with HTML and CSS, and am
-          currently adding JavaScript to that toolkit. My current focus is BrThDiag, an AI-based thermal
+          I work comfortably in Java, Python, C, C++ and Rust, query data with MySQL, and build
+          interfaces with HTML, CSS and JavaScript. My current focus is BrThDiag, an AI-based thermal
           image analysis system for breast cancer diagnosis, where my coding skills go toward a problem
           that genuinely matters.
         </p>
@@ -63,33 +62,35 @@ export default function About() {
       </div>
 
       <h2>Education</h2>
-      <div className="grid">
-        <div className="card edu">
+      <ul className="rows">
+        <li className="row">
           <img src="/logos/vit.png" alt="VIT logo" />
           <div>
-            <h3>Vellore Institute of Technology</h3>
-            <p>Computer Science Engineering, class of 2029</p>
+            <strong>Vellore Institute of Technology</strong>
+            <small>Computer Science Engineering</small>
           </div>
-        </div>
-        <div className="card edu">
+          <time>Class of 2029</time>
+        </li>
+        <li className="row">
           <img src="/logos/narayana.png" alt="Narayana Educational Institutions logo" />
           <div>
-            <h3>Narayana Educational Institutions</h3>
-            <p>High school</p>
+            <strong>Narayana Educational Institutions</strong>
+            <small>High school</small>
           </div>
-        </div>
-      </div>
+          <time />
+        </li>
+      </ul>
 
       <h2>Skills</h2>
-      <SkillGroup label="Languages" items={languages} />
-      <SkillGroup label="Web" items={web} />
+      <Chips items={languages} />
+      <Chips items={web} />
 
       <div className="center">
         <h2>Where I'm from</h2>
         <Suspense fallback={<div className="globe skeleton" />}>
           <Globe />
         </Suspense>
-        <p className="muted">Visakhapatnam, India. Click the pin to open it in Google Maps.</p>
+        <p className="muted">Visakhapatnam, India.</p>
       </div>
     </div>
   );

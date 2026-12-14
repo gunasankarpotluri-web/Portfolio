@@ -4,13 +4,14 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Loader from "./components/Loader";
-import Cursor from "./components/Cursor";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Clock from "./components/Clock";
 import { usePageMeta } from "./usePageMeta";
 import "./portfolio.css";
 import PageTransition from "./components/PageTransition";
+import Backdrop from "./components/Backdrop";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 // Pages and the game load only when needed, so the first visit stays light.
 const Home = lazy(() => import("./pages/Home"));
@@ -25,12 +26,12 @@ gsap.registerPlugin(ScrollTrigger);
 type Meta = { title: string; description: string };
 const META: Record<string, Meta> = {
   "/": {
-    title: "Potluri Guna Sankar | Computer Science Engineering Student",
+    title: "Potluri Guna Sankar",
     description: "Portfolio of Potluri Guna Sankar, a Computer Science Engineering student at VIT Vellore. Explore my projects, skills and how to get in touch.",
   },
   "/about": {
     title: "About | Potluri Guna Sankar",
-    description: "About Potluri Guna Sankar: education at VIT Vellore, skills in Java, Python, C, C++ and web development, and interests in aerospace and Formula 1.",
+    description: "About Potluri Guna Sankar: education at VIT Vellore, skills in Java, Python, C, C++, Rust, MySQL and web development, and interests in aerospace and Formula 1.",
   },
   "/projects": {
     title: "Projects | Potluri Guna Sankar",
@@ -91,6 +92,24 @@ function ScrollManager() {
   return null;
 }
 
+// Routes live here so the error screen resets when you change page.
+function Pages() {
+  const { pathname } = useLocation();
+  return (
+    <ErrorBoundary resetKey={pathname}>
+      <Suspense fallback={<PageSkeleton />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
+  );
+}
+
 export default function App() {
   const [playing, setPlaying] = useState(false);
 
@@ -107,22 +126,12 @@ export default function App() {
     <BrowserRouter>
       <a className="skip" href="#main">Skip to content</a>
       <Loader />
-      <Cursor />
+      <Backdrop />
       <ScrollManager />
       <RouteMeta />
       <PageTransition />
       <Header />
-      <main id="main">
-        <Suspense fallback={<PageSkeleton />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </main>
+      <main id="main"><Pages /></main>
       <Footer onPlay={() => setPlaying(true)} />
       <Clock />
       {playing && (

@@ -14,8 +14,17 @@ export default function PageTransition() {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const tween = gsap.fromTo(
             panel.current,
-            { yPercent: 0 },
-            { yPercent: -100, duration: 0.7, delay: 0.05, ease: "power3.inOut" }
+            { yPercent: 0, autoAlpha: 1 },
+            {
+                yPercent: -100,
+                duration: 0.7,
+                delay: 0.05,
+                ease: "power3.inOut",
+                // Hide the panel completely afterwards so no edge of it can show at the top of the screen.
+                onComplete: () => {
+                    gsap.set(panel.current, { autoAlpha: 0 });
+                },
+            }
         );
         return () => {
             tween.kill();

@@ -1,9 +1,18 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 // Visakhapatnam, India
 const LAT = 17.6868, LON = 83.2185, R = 1.5;
 const MAPS_URL = "https://maps.app.goo.gl/A2FBqt9rDBGdgMPE9";
+// True when the browser can create a WebGL context (some privacy modes and old devices cannot).
+function hasWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
 
 // Converts latitude/longitude into a 3D point on the globe.
 const toVec = (lat: number, lon: number, r: number) => {
@@ -15,8 +24,10 @@ const toVec = (lat: number, lon: number, r: number) => {
 // A slowly swaying wireframe globe. Clicking the pin opens Visakhapatnam in Google Maps.
 export default function Globe() {
   const box = useRef<HTMLDivElement>(null);
+  const [supported] = useState(hasWebGL);
 
   useEffect(() => {
+    if (!supported) return;
     const el = box.current!;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
@@ -84,7 +95,14 @@ export default function Globe() {
       renderer.dispose();
       el.removeChild(renderer.domElement);
     };
-  }, []);
+  }, [supported]);
+
+  if (!supported)
+    return (
+      <a className="btn btn-outline" href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+        Open Visakhapatnam in Google Maps
+      </a>
+    );
 
   return <div ref={box} className="globe" role="img" aria-label="Globe with a pin on Visakhapatnam, India. Click the pin to open Google Maps." />;
 }

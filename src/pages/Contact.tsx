@@ -11,7 +11,8 @@ const links = [
 export default function Contact() {
   return (
     <div className="page">
-      <h1>Let's build something worthwhile</h1>
+      <p className="eyebrow"><span>03</span> Contact</p>
+      <h1>Let's build something <em>worthwhile</em></h1>
       <p className="prose">Have a project, internship or idea in mind? I'd be glad to hear from you.</p>
       <div className="contact-grid">
         {links.map(({ name, id, href, Icon }) => (

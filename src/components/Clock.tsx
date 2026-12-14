@@ -10,7 +10,7 @@ const format = new Intl.DateTimeFormat("en-US", {
 });
 
 export default function Clock() {
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);

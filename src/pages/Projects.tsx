@@ -1,11 +1,16 @@
 export default function Projects() {
   return (
     <div className="page">
-      <h1>Projects</h1>
-      <div className="card">
-        <h2>BrThDiag</h2>
-        <p>An AI-based thermal image analysis system for breast cancer diagnosis.</p>
-        <p>Team project. The SVM classification model is currently in training.</p>
+      <p className="eyebrow"><span>02</span> Portfolio</p>
+      <h1>My <em>Projects</em></h1>
+
+      <article className="work">
+        <p className="work-meta">Team project · In progress</p>
+        <h2 className="work-title">BrThDiag</h2>
+        <p>
+          An AI-based thermal image analysis system for breast cancer diagnosis. The SVM classification
+          model is currently in training.
+        </p>
         <a
           className="btn btn-accent"
           href="https://github.com/gunasankarpotluri-web/Innovative-Design-Project"
@@ -14,11 +19,11 @@ export default function Projects() {
         >
           View on GitHub
         </a>
-      </div>
+      </article>
 
       <div className="empty">
-        <h2>More projects are in progress</h2>
-        <p>New work will appear here as it ships. In the meantime, you can follow along on GitHub.</p>
+        <h3 className="empty-title">More projects are in progress</h3>
+        <p>New work will appear here as it ships.</p>
         <a className="btn btn-outline" href="https://github.com/gunasankarpotluri-web" target="_blank" rel="noopener noreferrer">
           Visit my GitHub
         </a>
